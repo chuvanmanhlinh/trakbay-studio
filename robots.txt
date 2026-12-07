@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trakbay-studio.pages.dev/sitemap.xml
