@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trakbay Studio — Xóa Watermark AI & Tự Động Hóa 3 Kênh Video Ngắn</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #050507; --card: #0c0d12; --border: rgba(255,255,255,0.08); }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: #f4f4f5; overflow-x: hidden; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hero-glow { position: absolute; top: -180px; left: 50%; transform: translateX(-50%); width: 900px; height: 500px; background: radial-gradient(ellipse at center, rgba(244,63,94,0.16) 0%, rgba(245,158,11,0.05) 45%, transparent 70%); pointer-events: none; z-index: 0; }
+    .card { background: var(--card); border: 1px solid var(--border); transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: rgba(255,255,255,0.18); }
+    .ba-wrap { position: relative; overflow: hidden; user-select: none; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #000; }
+    .ba-after { position: absolute; inset: 0; overflow: hidden; }
+    .ba-slider { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; cursor: ew-resize; z-index: 10; box-shadow: 0 0 12px rgba(0,0,0,0.8); }
+    .ba-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 9999px; background: #fff; color: #050507; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+    .ba-tag { position: absolute; top: 10px; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; background: rgba(5,5,7,0.75); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.12); pointer-events: none; z-index: 5; }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white">
+  <div class="hero-glow"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="assets/logo.png" alt="Trakbay Logo" class="w-8 h-8 rounded-lg object-contain" />
+        <span class="font-bold text-base tracking-tight">Trakbay <span class="text-zinc-500 font-medium">Studio</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-[13px] text-zinc-400 font-medium">
+        <a href="#demo" class="hover:text-white transition">Kiểm chứng Before/After</a>
+        <a href="#features" class="hover:text-white transition">Kiến trúc AI</a>
+        <a href="#pricing" class="hover:text-white transition">Bảng giá</a>
+      </nav>
+      <a href="#pricing" class="px-4 py-2 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-bold transition">Tải bản Free</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative z-10 pt-16 pb-16 px-6 max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-zinc-300 text-xs font-medium mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          <span>Big-LaMa Neural AI · Chạy Offline trên GPU RTX</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] mb-5">
+          Xóa sạch Watermark.<br/>
+          <span class="text-zinc-400">Giữ nguyên 100% điểm ảnh.</span>
+        </h1>
+        <p class="text-zinc-400 text-base leading-relaxed mb-8 max-w-xl">
+          Không làm mờ, không cháy sáng, không mất chi tiết HUD. Tự động nội suy <span class="text-zinc-200 font-semibold">60fps</span>, cân video <span class="text-zinc-200 font-semibold">1–2 tiếng</span> và xuất tách chuẩn riêng cho <span class="text-zinc-200 font-semibold">TikTok, YouTube Shorts, Facebook Reels</span>.
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#pricing" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition">
+            Dùng thử Free (10 lượt/ngày)
+          </a>
+          <a href="#demo" class="px-6 py-3 rounded-xl border border-white/10 hover:bg-white/[0.04] text-sm font-semibold text-zinc-200 transition">
+            Xem 3 mẫu thực tế
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-white/[0.07]">
+          <div>
+            <div class="mono text-xl font-bold text-white">0đ</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Phí Credit theo phút</div>
+          </div>
+          <div>
+            <div class="mono text-xl font-bold text-white">60fps</div>
+            <div class="text-xs text-zinc-500 mt-0.5">LaMa Turbo CUDA</div>
+          </div>
+          <div>
+            <div class="mono text-xl font-bold text-white">3 Sàn</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Render & Lịch tự động</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Interactive Slider -->
+      <div class="lg:col-span-6">
+        <div class="card p-3 rounded-2xl">
+          <div class="ba-wrap aspect-video" data-ba>
+            <img src="assets/ind_1_before.jpg" alt="Trước khi xóa" class="w-full h-full object-cover" />
+            <div class="ba-after" style="clip-path: inset(0 0 0 50%);">
+              <img src="assets/ind_1_after.jpg" alt="Sau khi xóa" class="w-full h-full object-cover" />
+            </div>
+            <span class="ba-tag left-3 text-zinc-200">TRƯỚC</span>
+            <span class="ba-tag right-3 text-rose-400">SAU (LAMA AI)</span>
+            <div class="ba-slider" style="left: 50%;"><div class="ba-handle">↔</div></div>
+          </div>
+          <div class="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-zinc-400">
+            <span>Kéo thanh trượt để xem sự khác biệt trước & sau</span>
+            <span class="mono text-emerald-400">Sạch 100% · Không mờ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Real Before / After Samples -->
+  <section id="demo" class="py-16 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Kiểm chứng trên 3 ca khó nhất</h2>
+        <p class="text-zinc-400 text-sm mt-1">Ảnh cắt trực tiếp từ kết quả xử lý của Big-LaMa CUDA — không chỉnh sửa Photoshop.</p>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card p-3 rounded-2xl">
+        <div class="ba-wrap aspect-video" data-ba>
+          <img src="assets/ind_1_before.jpg" alt="Mẫu 1 trước" class="w-full h-full object-cover" />
+          <div class="ba-after" style="clip-path: inset(0 0 0 50%);">
+            <img src="assets/ind_1_after.jpg" alt="Mẫu 1 sau" class="w-full h-full object-cover" />
+          </div>
+          <div class="ba-slider" style="left: 50%;"><div class="ba-handle">↔</div></div>
+        </div>
+        <div class="p-2 pt-3">
+          <div class="text-sm font-semibold text-white">Review Sản Phẩm & F&B</div>
+          <div class="text-xs text-zinc-500 mt-0.5">Xóa sạch chữ TikTok trên nền gỗ/trà, không lem màu.</div>
+        </div>
+      </div>
+      <div class="card p-3 rounded-2xl">
+        <div class="ba-wrap aspect-video" data-ba>
+          <img src="assets/ind_2_before.jpg" alt="Mẫu 2 trước" class="w-full h-full object-cover" />
+          <div class="ba-after" style="clip-path: inset(0 0 0 50%);">
+            <img src="assets/ind_2_after.jpg" alt="Mẫu 2 sau" class="w-full h-full object-cover" />
+          </div>
+          <div class="ba-slider" style="left: 50%;"><div class="ba-handle">↔</div></div>
+        </div>
+        <div class="p-2 pt-3">
+          <div class="text-sm font-semibold text-white">Vlog Du Lịch & Phong Cảnh</div>
+          <div class="text-xs text-zinc-500 mt-0.5">Tái tạo bầu trời & vách núi tự nhiên, không bóng ma.</div>
+        </div>
+      </div>
+      <div class="card p-3 rounded-2xl">
+        <div class="ba-wrap aspect-video" data-ba>
+          <img src="assets/ind_3_before.jpg" alt="Mẫu 3 trước" class="w-full h-full object-cover" />
+          <div class="ba-after" style="clip-path: inset(0 0 0 50%);">
+            <img src="assets/ind_3_after.jpg" alt="Mẫu 3 sau" class="w-full h-full object-cover" />
+          </div>
+          <div class="ba-slider" style="left: 50%;"><div class="ba-handle">↔</div></div>
+        </div>
+        <div class="p-2 pt-3">
+          <div class="text-sm font-semibold text-white">Bất Động Sản & Kiến Trúc</div>
+          <div class="text-xs text-zinc-500 mt-0.5">Xóa logo Sora AI giữ nguyên đường nét tòa nhà.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Full Automation Pipeline -->
+  <section id="features" class="py-16 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Không chỉ xóa logo — Tự động hóa từ A đến Z</h2>
+      <p class="text-zinc-400 text-sm mt-1">Một quy trình khép kín: từ clip thô dính logo đến lúc tự động lên lịch đăng 3 nền tảng.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="card p-5 rounded-2xl">
+        <div class="mono text-xs text-rose-400 mb-2">BƯỚC 01 · XÓA LOGO</div>
+        <h3 class="font-bold text-base mb-2 text-white">Big-LaMa AI CUDA</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Tự động quét góc hoặc khoanh tay, vẽ lại nền thật không mờ, cân 60fps & video dài 1–2 tiếng.</p>
+      </div>
+      <div class="card p-5 rounded-2xl">
+        <div class="mono text-xs text-amber-400 mb-2">BƯỚC 02 · RENDER 3 SÀN</div>
+        <h3 class="font-bold text-base mb-2 text-white">Xuất Tách Chuẩn Riêng</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">1 click xuất riêng 3 file chuẩn TikTok (sạch), YouTube Shorts (Hook Badge), Facebook Reels.</p>
+      </div>
+      <div class="card p-5 rounded-2xl">
+        <div class="mono text-xs text-cyan-400 mb-2">BƯỚC 03 · AI CAPTION</div>
+        <h3 class="font-bold text-base mb-2 text-white">Copywriter & 30 Thẻ SEO</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Tự động viết tiêu đề cuốn, hashtag chuẩn từng sàn, kèm nội dung share nhóm Facebook.</p>
+      </div>
+      <div class="card p-5 rounded-2xl border-emerald-500/40">
+        <div class="mono text-xs text-emerald-400 mb-2">BƯỚC 04 · AUTO ĐĂNG</div>
+        <h3 class="font-bold text-base mb-2 text-white">Tự Đăng Đa Nền Tảng</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Tự động đăng & hẹn lịch lên <strong class="text-zinc-200">TikTok · YouTube Shorts · Facebook Reels</strong> chạy ngầm, khóa cứng ngày/giờ trên DOM.</p>
+      </div>
+    </div>
+
+    <!-- Visual Multi-Platform Auto-Post Queue -->
+    <div class="card p-5 rounded-2xl mt-6 border-white/10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="text-sm font-bold text-white">Tự Động Đăng Theo Giờ Vàng Đề Xuất</div>
+          <div class="text-xs text-zinc-500">Đăng nhập 1 lần — đến khung giờ vàng (11:45 · 17:15 · 21:00), app tự động đăng & điền sẵn caption/tags cho cả 3 sàn</div>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] font-semibold">
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.06] text-white">TikTok Studio</span>
+          <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-400">YouTube Shorts</span>
+          <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-400">Facebook Reels</span>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">TikTok · Giờ vàng 11:45</div>
+            <div class="text-zinc-500 mt-0.5">Tự chọn ảnh bìa sáng + 4 Hashtag</div>
+          </div>
+          <span class="mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">ĐÃ LÊN LỊCH</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">YouTube Shorts · Giờ vàng 17:15</div>
+            <div class="text-zinc-500 mt-0.5">Tiêu đề cuốn + Mô tả + 30 Thẻ SEO</div>
+          </div>
+          <span class="mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">CHỜ ĐĂNG</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">Facebook Reels · Giờ vàng 21:00</div>
+            <div class="text-zinc-500 mt-0.5">Tự đăng + Chia sẻ vào 3 Nhóm</div>
+          </div>
+          <span class="mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">TỰ ĐỘNG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-extrabold tracking-tight">Bảng giá minh bạch</h2>
+      <p class="text-zinc-400 text-sm mt-2">Rẻ hơn 2–3 lần các tool web quốc tế, không giới hạn phút video.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="card p-6 rounded-2xl flex flex-col">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Free</div>
+        <div class="text-3xl font-extrabold mt-2">0đ</div>
+        <div class="text-xs text-zinc-500 mb-6">10 lượt / ngày</div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-8 flex-1">
+          <li>• 10 lượt xóa logo / render mỗi ngày</li>
+          <li>• Kết nối tối đa 1 kênh</li>
+          <li>• Trải nghiệm Big-LaMa AI CUDA</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="openModal('Free (0đ)','Tải bộ cài Trakbay Studio về máy Windows và nhận ngay 10 lượt miễn phí mỗi ngày.')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Tải bản Free</a>
+      </div>
+
+      <div class="card p-6 rounded-2xl border-rose-500/60 flex flex-col relative">
+        <span class="absolute -top-2.5 right-5 px-2.5 py-0.5 rounded-full bg-rose-600 text-[10px] font-bold">PHỔ BIẾN</span>
+        <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Pro</div>
+        <div class="text-3xl font-extrabold mt-2">199k<span class="text-xs font-normal text-zinc-500">/tháng</span></div>
+        <div class="text-xs text-zinc-500 mb-6">1.000 lượt / tháng</div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-8 flex-1">
+          <li>• 1.000 lượt xóa logo & xuất 1080p/60fps</li>
+          <li>• Kết nối tối đa 3 kênh song song</li>
+          <li>• AI Copywriter + SEO 30 thẻ</li>
+          <li>• Mở khóa hẹn lịch chạy ngầm</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="openModal('Gói Pro — 199.000đ/tháng','1.000 lượt/tháng · 3 kênh song song · Mở khóa hẹn lịch tự động.')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-center text-xs font-bold text-white transition">Đăng ký Pro</a>
+      </div>
+
+      <div class="card p-6 rounded-2xl flex flex-col">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Ultra</div>
+        <div class="text-3xl font-extrabold mt-2">499k<span class="text-xs font-normal text-zinc-500">/tháng</span></div>
+        <div class="text-xs text-zinc-500 mb-6">5.000 lượt / tháng</div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-8 flex-1">
+          <li>• 5.000 lượt xử lý / tháng</li>
+          <li>• Kết nối tối đa 15 kênh đa sàn</li>
+          <li>• Hàng đợi lịch đăng không giới hạn</li>
+          <li>• Tối ưu cho team dựng & quản lý</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="openModal('Gói Ultra — 499.000đ/tháng','5.000 lượt/tháng · 15 kênh đa sàn · Tối ưu cho team dựng.')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Đăng ký Ultra</a>
+      </div>
+
+      <div class="card p-6 rounded-2xl flex flex-col">
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">Unlimited</div>
+        <div class="text-3xl font-extrabold mt-2">999k<span class="text-xs font-normal text-zinc-500">/tháng</span></div>
+        <div class="text-xs text-zinc-500 mb-6">Không giới hạn</div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-8 flex-1">
+          <li>• Không giới hạn lượt & thời lượng</li>
+          <li>• Không giới hạn số lượng kênh</li>
+          <li>• Auto lịch 24/7 + hỗ trợ ưu tiên</li>
+          <li>• Update công nghệ AI mới nhất</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="openModal('Gói Unlimited — 999.000đ/tháng','Không giới hạn lượt, thời lượng & số lượng kênh.')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Liên hệ kích hoạt</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/[0.06] py-8 text-center text-xs text-zinc-600">
+    © 2026 Trakbay Studio · Giải pháp Xóa Watermark & Tự Động Hóa Kênh Video Ngắn
+  </footer>
+
+  <!-- Checkout / Download Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="card max-w-md w-full p-6 rounded-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-lg">✕</button>
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-1">Trakbay Studio</div>
+      <h3 id="modal-title" class="text-xl font-extrabold text-white mb-2"></h3>
+      <p id="modal-desc" class="text-sm text-zinc-400 mb-5"></p>
+      <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-zinc-300 space-y-1.5 mb-5">
+        <div>• Hỗ trợ Windows 10/11 (khuyên dùng GPU NVIDIA RTX).</div>
+        <div>• Nhận link tải & Key kích hoạt ngay sau khi xác nhận.</div>
+      </div>
+      <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      const m = document.getElementById('modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeModal() {
+      const m = document.getElementById('modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.querySelectorAll('[data-ba]').forEach((wrap) => {
+      const after = wrap.querySelector('.ba-after');
+      const slider = wrap.querySelector('.ba-slider');
+      let dragging = false;
+      const move = (clientX) => {
+        const rect = wrap.getBoundingClientRect();
+        const pct = Math.max(5, Math.min(95, ((clientX - rect.left) / rect.width) * 100));
+        after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        slider.style.left = `${pct}%`;
+      };
+      wrap.addEventListener('mousedown', (e) => { dragging = true; move(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      wrap.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => { dragging = false; });
+    });
+  </script>
+</body>
+</html>
