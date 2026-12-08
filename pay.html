@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh toán — Trakbay Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-white/[0.06] px-6 py-4 flex items-center justify-between max-w-5xl w-full mx-auto">
+    <a href="./index.html" class="flex items-center gap-2.5 font-extrabold text-white tracking-tight">
+      <span class="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center text-xs">TB</span>
+      <span>Trakbay Studio</span>
+    </a>
+    <a href="./index.html" class="text-xs text-zinc-400 hover:text-white transition">← Quay lại trang chủ</a>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-10 grid md:grid-cols-2 gap-6 items-start">
+    <!-- Left: Plan & HWID -->
+    <div class="card p-6 rounded-2xl space-y-5">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-1">Bước 1 · Chọn gói bản quyền</div>
+        <h1 class="text-2xl font-extrabold text-white">Kích hoạt Trakbay Studio</h1>
+      </div>
+
+      <div class="space-y-2.5" id="plan-list">
+        <button type="button" onclick="selectPlan('PRO', 199000)" data-plan="PRO" class="plan-btn w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:border-rose-500/60 transition flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold text-white">Pro <span class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-600 text-[10px]">PHỔ BIẾN</span></div>
+            <div class="text-xs text-zinc-400">1.000 lượt/tháng · 3 kênh · Hẹn lịch tự động</div>
+          </div>
+          <div class="text-base font-extrabold text-rose-400">199k</div>
+        </button>
+
+        <button type="button" onclick="selectPlan('ULTRA', 499000)" data-plan="ULTRA" class="plan-btn w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:border-amber-500/60 transition flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold text-white">Ultra</div>
+            <div class="text-xs text-zinc-400">5.000 lượt/tháng · 15 kênh · Team dựng</div>
+          </div>
+          <div class="text-base font-extrabold text-amber-400">499k</div>
+        </button>
+
+        <button type="button" onclick="selectPlan('UNLIMITED', 999000)" data-plan="UNLIMITED" class="plan-btn w-full text-left p-3.5 rounded-xl border border-white/10 bg-white/[0.02] hover:border-cyan-500/60 transition flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold text-white">Unlimited</div>
+            <div class="text-xs text-zinc-400">Không giới hạn lượt & kênh · Auto 24/7</div>
+          </div>
+          <div class="text-base font-extrabold text-cyan-400">999k</div>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Bước 2 · Nhập Mã máy (HWID trong Cài đặt app)</label>
+        <input id="hwid-input" type="text" oninput="updateQr()" placeholder="VD: TB-2F4A-5EB1-D660" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500" />
+        <p class="text-[11px] text-zinc-500 mt-1.5">Mở app Trakbay → Cài đặt → Sao chép Mã máy (HWID) dán vào đây.</p>
+      </div>
+    </div>
+
+    <!-- Right: VietQR & Telegram -->
+    <div class="card p-6 rounded-2xl text-center space-y-4">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Bước 3 · Quét VietQR & Gửi bill</div>
+      <img id="qr-img" src="" alt="VietQR Vietcombank" class="w-60 h-60 mx-auto rounded-xl bg-white p-2 object-contain" />
+      <div class="text-xs text-zinc-300 space-y-1 bg-white/[0.03] border border-white/10 rounded-xl p-3.5">
+        <div><span class="text-zinc-500">Ngân hàng:</span> <b>Vietcombank</b> · <span class="text-zinc-500">STK:</span> <b class="text-white select-all">1026707639</b></div>
+        <div><span class="text-zinc-500">Chủ TK:</span> <b>CHU VAN MANH LINH</b></div>
+        <div><span class="text-zinc-500">Số tiền:</span> <b id="amount-text" class="text-emerald-400">199.000đ</b></div>
+        <div><span class="text-zinc-500">Nội dung CK:</span> <b id="addinfo-text" class="text-rose-400 select-all">TRAKBAY PRO</b></div>
+      </div>
+      <a href="https://t.me/Linh98k" target="_blank" rel="noopener" class="block w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-sm font-bold text-white transition">
+        Gửi bill qua Telegram (@Linh98k)
+      </a>
+      <p class="text-[11px] text-zinc-500">Chuyển khoản xong bấm nút trên gửi ảnh bill + HWID để nhận Key kích hoạt ngay.</p>
+    </div>
+  </main>
+
+  <script>
+    let currentPlan = 'PRO';
+    let currentAmount = 199000;
+
+    function selectPlan(plan, amount) {
+      currentPlan = plan;
+      currentAmount = amount;
+      document.querySelectorAll('.plan-btn').forEach((btn) => {
+        const active = btn.dataset.plan === plan;
+        btn.classList.toggle('border-rose-500', active);
+        btn.classList.toggle('bg-rose-500/10', active);
+      });
+      document.getElementById('amount-text').textContent = amount.toLocaleString('vi-VN') + 'đ';
+      updateQr();
+    }
+
+    function updateQr() {
+      const hwid = (document.getElementById('hwid-input').value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      const addInfo = hwid ? `TRAKBAY ${currentPlan} ${hwid}` : `TRAKBAY ${currentPlan}`;
+      document.getElementById('addinfo-text').textContent = addInfo;
+      document.getElementById('qr-img').src = `https://img.vietqr.io/image/VCB-1026707639-compact2.png?amount=${currentAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent('CHU VAN MANH LINH')}`;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const pPlan = (params.get('plan') || 'PRO').toUpperCase();
+    const pHwid = params.get('hwid') || '';
+    if (pHwid) document.getElementById('hwid-input').value = pHwid;
+    const priceMap = { PRO: 199000, ULTRA: 499000, UNLIMITED: 999000 };
+    selectPlan(priceMap[pPlan] ? pPlan : 'PRO', priceMap[pPlan] || 199000);
+  </script>
+</body>
+</html>
