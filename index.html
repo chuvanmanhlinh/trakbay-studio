@@ -258,7 +258,7 @@
           <li>• AI Copywriter + SEO 30 thẻ</li>
           <li>• Mở khóa hẹn lịch chạy ngầm</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openModal('Gói Pro — 199.000đ/tháng','1.000 lượt/tháng · 3 kênh song song · Mở khóa hẹn lịch tự động.')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-center text-xs font-bold text-white transition">Đăng ký Pro</a>
+        <a href="javascript:void(0)" onclick="openModal('Gói Pro — 199.000đ/tháng','1.000 lượt/tháng · 3 kênh song song · Mở khóa hẹn lịch tự động.','PRO',199000)" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-center text-xs font-bold text-white transition">Đăng ký Pro</a>
       </div>
 
       <div class="card p-6 rounded-2xl flex flex-col">
@@ -271,7 +271,7 @@
           <li>• Hàng đợi lịch đăng không giới hạn</li>
           <li>• Tối ưu cho team dựng & quản lý</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openModal('Gói Ultra — 499.000đ/tháng','5.000 lượt/tháng · 15 kênh đa sàn · Tối ưu cho team dựng.')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Đăng ký Ultra</a>
+        <a href="javascript:void(0)" onclick="openModal('Gói Ultra — 499.000đ/tháng','5.000 lượt/tháng · 15 kênh đa sàn · Tối ưu cho team dựng.','ULTRA',499000)" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Đăng ký Ultra</a>
       </div>
 
       <div class="card p-6 rounded-2xl flex flex-col">
@@ -284,7 +284,7 @@
           <li>• Auto lịch 24/7 + hỗ trợ ưu tiên</li>
           <li>• Update công nghệ AI mới nhất</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openModal('Gói Unlimited — 999.000đ/tháng','Không giới hạn lượt, thời lượng & số lượng kênh.')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Liên hệ kích hoạt</a>
+        <a href="javascript:void(0)" onclick="openModal('Gói Unlimited — 999.000đ/tháng','Không giới hạn lượt, thời lượng & số lượng kênh.','UNLIMITED',999000)" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-center text-xs font-bold transition">Liên hệ kích hoạt</a>
       </div>
     </div>
   </section>
@@ -295,23 +295,49 @@
 
   <!-- Checkout / Download Modal -->
   <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="card max-w-md w-full p-6 rounded-2xl relative">
+    <div class="card max-w-md w-full p-6 rounded-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-lg">✕</button>
       <div class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-1">Trakbay Studio</div>
-      <h3 id="modal-title" class="text-xl font-extrabold text-white mb-2"></h3>
-      <p id="modal-desc" class="text-sm text-zinc-400 mb-5"></p>
-      <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-zinc-300 space-y-1.5 mb-5">
-        <div>• Hỗ trợ Windows 10/11 (khuyên dùng GPU NVIDIA RTX).</div>
-        <div>• Nhận link tải & Key kích hoạt ngay sau khi xác nhận.</div>
+      <h3 id="modal-title" class="text-xl font-extrabold text-white mb-1"></h3>
+      <p id="modal-desc" class="text-sm text-zinc-400 mb-4"></p>
+
+      <div class="mb-3">
+        <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Mã máy (HWID trong Cài đặt app — tùy chọn)</label>
+        <input id="modal-hwid" type="text" oninput="updateQr()" placeholder="VD: TB-2F4A-5EB1-D660" class="w-full px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500">
       </div>
-      <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white transition">Đã hiểu</button>
+
+      <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center mb-4">
+        <img id="modal-qr" src="" alt="VietQR Vietcombank" class="w-52 h-52 mx-auto rounded-lg bg-white p-1.5 object-contain mb-2.5">
+        <div class="text-xs text-zinc-300 space-y-0.5">
+          <div><span class="text-zinc-500">Ngân hàng:</span> <b>Vietcombank</b> · <span class="text-zinc-500">STK:</span> <b class="text-white select-all">1026707639</b></div>
+          <div><span class="text-zinc-500">Chủ TK:</span> <b>CHU VAN MANH LINH</b></div>
+          <div><span class="text-zinc-500">Nội dung CK:</span> <b id="modal-addinfo" class="text-rose-400 select-all"></b></div>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <a href="https://t.me/Linh98k" target="_blank" rel="noopener" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-center text-xs font-bold text-white transition">Gửi bill qua Telegram (@Linh98k)</a>
+        <button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-zinc-300 transition">Đóng</button>
+      </div>
     </div>
   </div>
 
   <script>
-    function openModal(title, desc) {
+    let currentPlan = 'PRO';
+    let currentAmount = 199000;
+    function updateQr() {
+      const hwid = (document.getElementById('modal-hwid').value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      const addInfo = hwid ? `TRAKBAY ${currentPlan} ${hwid}` : `TRAKBAY ${currentPlan}`;
+      document.getElementById('modal-addinfo').textContent = addInfo;
+      const qrUrl = `https://img.vietqr.io/image/VCB-1026707639-compact2.png?amount=${currentAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent('CHU VAN MANH LINH')}`;
+      document.getElementById('modal-qr').src = qrUrl;
+    }
+    function openModal(title, desc, planKey = 'PRO', amount = 199000) {
+      currentPlan = planKey;
+      currentAmount = amount;
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-desc').textContent = desc;
+      updateQr();
       const m = document.getElementById('modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
