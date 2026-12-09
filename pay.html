@@ -58,6 +58,11 @@
         <input id="hwid-input" type="text" oninput="updateQr()" placeholder="VD: TB-2F4A-5EB1-D660" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500" />
         <p class="text-[11px] text-zinc-500 mt-1.5">Mở app Trakbay → Cài đặt → Sao chép Mã máy (HWID) dán vào đây.</p>
       </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Mã giới thiệu CTV (tùy chọn)</label>
+        <input id="ref-input" type="text" maxlength="10" oninput="updateQr()" placeholder="Bỏ trống nếu không có" class="w-full px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-white uppercase placeholder-zinc-600 focus:outline-none focus:border-emerald-500" />
+      </div>
     </div>
 
     <!-- Right: VietQR & Telegram -->
@@ -95,7 +100,11 @@
 
     function updateQr() {
       const hwid = (document.getElementById('hwid-input').value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-      const addInfo = hwid ? `TRAKBAY ${currentPlan} ${hwid}` : `TRAKBAY ${currentPlan}`;
+      const refCode = (document.getElementById('ref-input').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      const parts = ['TRAKBAY', currentPlan];
+      if (hwid) parts.push(hwid);
+      if (refCode) parts.push('REF' + refCode);
+      const addInfo = parts.join(' ').slice(0, 50);
       document.getElementById('addinfo-text').textContent = addInfo;
       document.getElementById('qr-img').src = `https://img.vietqr.io/image/VCB-1026707639-compact2.png?amount=${currentAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent('CHU VAN MANH LINH')}`;
     }
@@ -103,7 +112,13 @@
     const params = new URLSearchParams(window.location.search);
     const pPlan = (params.get('plan') || 'PRO').toUpperCase();
     const pHwid = params.get('hwid') || '';
+    let pRef = (params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+    try {
+      if (pRef) localStorage.setItem('trakbay_ref', pRef);
+      else pRef = (localStorage.getItem('trakbay_ref') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+    } catch (e) {}
     if (pHwid) document.getElementById('hwid-input').value = pHwid;
+    if (pRef) document.getElementById('ref-input').value = pRef;
     const priceMap = { PRO: 199000, ULTRA: 499000, UNLIMITED: 999000 };
     selectPlan(priceMap[pPlan] ? pPlan : 'PRO', priceMap[pPlan] || 199000);
   </script>

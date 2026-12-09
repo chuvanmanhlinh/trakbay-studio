@@ -290,6 +290,26 @@
     </div>
   </section>
 
+  <!-- Affiliate 30% -->
+  <section id="affiliate" class="py-12 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="card p-6 md:p-8 rounded-2xl grid md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-2">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">Cộng tác viên · Hoa hồng 30%</div>
+        <h3 class="text-2xl font-extrabold tracking-tight text-white">Giới thiệu Trakbay — Nhận ngay 30% mỗi đơn</h3>
+        <p class="text-sm text-zinc-400">Nhận <b class="text-white">60k</b>/đơn Pro, <b class="text-white">150k</b>/đơn Ultra, <b class="text-white">300k</b>/đơn Unlimited. Tạo link mang mã của bạn bên cạnh; khi khách thanh toán qua link, mã tự gắn vào nội dung VietQR để đối soát và trả hoa hồng trong ngày.</p>
+      </div>
+      <div class="md:col-span-5 space-y-2.5 bg-white/[0.02] border border-white/[0.07] p-4 rounded-xl">
+        <label class="block text-[11px] font-semibold text-zinc-400">Nhập mã CTV của bạn (VD: MINH01)</label>
+        <div class="flex gap-2">
+          <input id="aff-code-input" type="text" maxlength="12" oninput="updateAffLink()" placeholder="VD: TENBAN01" class="flex-1 px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-white uppercase placeholder-zinc-600 focus:outline-none focus:border-emerald-500">
+          <button type="button" onclick="copyAffLink()" id="aff-copy-btn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition whitespace-nowrap">Sao chép link</button>
+        </div>
+        <div id="aff-link-preview" class="mono text-[11px] text-zinc-400 break-all bg-black/30 px-2.5 py-1.5 rounded-lg border border-white/[0.05]">https://trakbay-studio.pages.dev/?ref=TENBAN01</div>
+        <div class="text-[11px] text-zinc-500">Đăng ký mã nhận hoa hồng qua Telegram <a href="https://t.me/Linh98k" target="_blank" rel="noopener" class="text-sky-400 hover:underline">@Linh98k</a>.</div>
+      </div>
+    </div>
+  </section>
+
   <footer class="border-t border-white/[0.06] py-8 text-center text-xs text-zinc-600">
     © 2026 Trakbay Studio · Giải pháp Xóa Watermark & Tự Động Hóa Kênh Video Ngắn
   </footer>
@@ -326,9 +346,42 @@
   <script>
     let currentPlan = 'PRO';
     let currentAmount = 199000;
+    function getSavedRef() {
+      try {
+        const p = new URLSearchParams(window.location.search).get('ref');
+        if (p) {
+          const clean = p.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+          if (clean) localStorage.setItem('trakbay_ref', clean);
+          return clean;
+        }
+        return (localStorage.getItem('trakbay_ref') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      } catch (e) { return ''; }
+    }
+    const activeRef = getSavedRef();
+    if (activeRef) {
+      document.querySelectorAll('a[href^="./pay.html"]').forEach((a) => {
+        const sep = a.getAttribute('href').includes('?') ? '&' : '?';
+        a.setAttribute('href', a.getAttribute('href') + sep + 'ref=' + encodeURIComponent(activeRef));
+      });
+    }
+    function updateAffLink() {
+      const raw = (document.getElementById('aff-code-input').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      const code = raw || 'TENBAN01';
+      document.getElementById('aff-link-preview').textContent = `https://trakbay-studio.pages.dev/?ref=${code}`;
+    }
+    function copyAffLink() {
+      const txt = document.getElementById('aff-link-preview').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('aff-copy-btn');
+      btn.textContent = 'Đã chép!';
+      setTimeout(() => { btn.textContent = 'Sao chép link'; }, 1600);
+    }
     function updateQr() {
       const hwid = (document.getElementById('modal-hwid').value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-      const addInfo = hwid ? `TRAKBAY ${currentPlan} ${hwid}` : `TRAKBAY ${currentPlan}`;
+      const parts = ['TRAKBAY', currentPlan];
+      if (hwid) parts.push(hwid);
+      if (activeRef) parts.push('REF' + activeRef);
+      const addInfo = parts.join(' ').slice(0, 50);
       document.getElementById('modal-addinfo').textContent = addInfo;
       const qrUrl = `https://img.vietqr.io/image/VCB-1026707639-compact2.png?amount=${currentAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent('CHU VAN MANH LINH')}`;
       document.getElementById('modal-qr').src = qrUrl;
